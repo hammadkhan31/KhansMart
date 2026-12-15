@@ -1,0 +1,14 @@
+const express=require('express');
+const cors=require('cors');
+const path=require('path');
+const config=require('./config');
+const app=express();
+app.use(cors());
+app.use(express.json());
+app.use(express.static(path.join(__dirname,'public')));
+app.use('/api/auth',require('./routes/auth'));
+app.use('/api/products',require('./routes/products'));
+app.use('/api/orders',require('./routes/orders'));
+app.get('/api/health',(req,res)=>res.json({status:'OK',app:"Khan's Mart API"}));
+app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
+app.listen(config.port,()=>console.log(`Khan's Mart running at http://localhost:${config.port}`));
